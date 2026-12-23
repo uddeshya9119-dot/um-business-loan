@@ -1,167 +1,580 @@
 
-<!-- UM BUSINESS EMI CALCULATOR -->
-<section id="um-emi-calculator">
-  <div class="emi-box">
-    <h2>EMI Calculator</h2>
-    <p>Calculate Your Monthly Loan EMI</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UM BUSINESS | Finance Advisor</title>
+<style>
+:root{
+  --navy:#09264b;--blue:#123e70;--gold:#d6ad55;
+  --light:#f4f7fb;--white:#fff;--text:#172b45;
+  --muted:#68788d;--border:#dce4ee;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial, sans-serif;background:var(--light);color:var(--text)}
+header{background:var(--navy);color:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:800;letter-spacing:1px}
+.brand span{color:var(--gold)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{background:linear-gradient(120deg,#09264b,#174d82);color:white;padding:55px 6%;text-align:center}
+.hero h1{font-size:36px;margin:0 0 12px}
+.hero p{color:#e2eaf5;line-height:1.6}
+.btn{background:var(--gold);color:#102b4b;border:0;padding:12px 20px;border-radius:7px;font-weight:bold;cursor:pointer}
+.btn:hover{opacity:.9}
+.btn-blue{background:var(--navy);color:white}
+.container{max-width:1100px;margin:auto;padding:30px 18px}
+.section-title{text-align:center;color:var(--navy);margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:white;border:1px solid var(--border);border-radius:12px;padding:20px;box-shadow:0 4px 15px #09264b0b}
+.loan-card h3{color:var(--navy)}
+.loan-card p{color:var(--muted);line-height:1.5}
+.logo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.logo-card{background:white;border:1px solid var(--border);border-radius:10px;padding:15px 8px;text-align:center;font-size:13px;font-weight:bold}
+.logo-mark{width:43px;height:43px;margin:0 auto 9px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:15px}
+.form-card{max-width:650px;margin:20px auto;background:white;padding:24px;border-radius:13px;border:1px solid var(--border)}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid var(--border);border-radius:7px;font-size:15px;background:white}
+label{font-size:13px;font-weight:bold;color:var(--navy)}
+textarea{min-height:75px;resize:vertical}
+.message{padding:11px;border-radius:7px;margin:12px 0;display:none;font-size:14px}
+.success{display:block;background:#e6f7ed;color:#17683b}
+.error{display:block;background:#fdeaea;color:#a52828}
+.info{display:block;background:#e8f1ff;color:#174d82}
+.hidden{display:none!important}
+.application{border:1px solid var(--border);padding:16px;border-radius:9px;margin:12px 0;background:#fff}
+.application p{margin:7px 0;font-size:14px}
+.status{font-weight:bold;color:#174d82}
+footer{background:var(--navy);color:white;text-align:center;padding:25px 15px;margin-top:30px}
+footer p{color:#dce6f3;font-size:13px;line-height:1.6}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+hr{border:0;border-top:1px solid var(--border);margin:22px 0}
+@media(max-width:600px){
+ .hero h1{font-size:27px}
+ header{justify-content:center;text-align:center}
+ nav{justify-content:center}
+ .container{padding:22px 13px}
+ .form-card{padding:17px}
+}
+</style>
+</head>
+<body>
 
-    <label>Loan Amount (₹)</label>
-    <input type="number" id="emiAmount" value="500000" min="1">
+<header>
+  <div class="brand">UM <span>BUSINESS</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#loans">Loans</a>
+    <a href="#banks">Banks & NBFCs</a>
+    <a href="#apply">Apply</a>
+    <a href="#account">My Account</a>
+    <a href="#emi">EMI Calculator</a>
+  </nav>
+</header>
 
-    <label>Annual Interest Rate (%)</label>
-    <input type="number" id="emiRate" value="12" min="0" step="0.1">
+<section class="hero" id="home">
+  <h1>UM BUSINESS</h1>
+  <h3>Finance Advisor</h3>
+  <p>Explore loan options and submit your loan enquiry online.</p>
+  <a href="#apply"><button class="btn">Apply for Loan</button></a>
+</section>
 
-    <label>Loan Tenure (Years)</label>
-    <input type="number" id="emiYears" value="5" min="1">
-
-    <button type="button" onclick="calculateUMEMI()">
-      Calculate EMI
-    </button>
-
-    <div class="emi-result">
-      <span>Monthly EMI</span>
-      <h2 id="emiMonthly">₹11,122</h2>
-
-      <div class="emi-details">
-        <p>Total Interest: <strong id="emiInterest">₹1,67,320</strong></p>
-        <p>Total Payment: <strong id="emiTotal">₹6,67,320</strong></p>
-      </div>
+<section class="container" id="loans">
+  <h2 class="section-title">Our Loan Services</h2>
+  <div class="grid">
+    <div class="card loan-card">
+      <h3>Personal Loan</h3>
+      <p>Submit an enquiry for your personal financial requirements.</p>
+      <a href="#apply"><button class="btn btn-blue">Apply Now</button></a>
     </div>
-
-    <small>
-      EMI is indicative only. Final rates and repayment terms
-      depend on lender approval and applicable policies.
-    </small>
+    <div class="card loan-card">
+      <h3>Used Car Loan</h3>
+      <p>Explore finance options for purchasing a pre-owned car.</p>
+      <a href="#apply"><button class="btn btn-blue">Apply Now</button></a>
+    </div>
+    <div class="card loan-card">
+      <h3>Loan Against Property</h3>
+      <p>Submit an enquiry for a loan against eligible property.</p>
+      <a href="#apply"><button class="btn btn-blue">Apply Now</button></a>
+    </div>
   </div>
 </section>
 
-<style>
-#um-emi-calculator {
-  background: #f2f6fc;
-  padding: 35px 15px;
-  font-family: Arial, sans-serif;
-}
+<section class="container" id="banks">
+  <h2 class="section-title">Private Banks</h2>
+  <div class="logo-grid">
+    <div class="logo-card"><div class="logo-mark">H</div>HDFC Bank</div>
+    <div class="logo-card"><div class="logo-mark">IC</div>ICICI Bank</div>
+    <div class="logo-card"><div class="logo-mark">A</div>Axis Bank</div>
+    <div class="logo-card"><div class="logo-mark">K</div>Kotak Mahindra Bank</div>
+    <div class="logo-card"><div class="logo-mark">I</div>IndusInd Bank</div>
+    <div class="logo-card"><div class="logo-mark">ID</div>IDFC FIRST Bank</div>
+    <div class="logo-card"><div class="logo-mark">Y</div>YES BANK</div>
+    <div class="logo-card"><div class="logo-mark">F</div>Federal Bank</div>
+    <div class="logo-card"><div class="logo-mark">R</div>RBL Bank</div>
+  </div>
 
-#um-emi-calculator .emi-box {
-  max-width: 430px;
-  margin: auto;
-  padding: 24px;
-  background: #ffffff;
-  border-radius: 16px;
-  border: 1px solid #d8e1ef;
-  box-shadow: 0 5px 20px rgba(0,30,80,.08);
-}
+  <h2 class="section-title" style="margin-top:38px">NBFCs & Finance Companies</h2>
+  <div class="logo-grid">
+    <div class="logo-card"><div class="logo-mark">B</div>Bajaj Finance</div>
+    <div class="logo-card"><div class="logo-mark">T</div>Tata Capital</div>
+    <div class="logo-card"><div class="logo-mark">S</div>Shriram Finance</div>
+    <div class="logo-card"><div class="logo-mark">AB</div>Aditya Birla Finance</div>
+    <div class="logo-card"><div class="logo-mark">HDB</div>HDB Financial Services</div>
+    <div class="logo-card"><div class="logo-mark">L</div>L&T Finance</div>
+    <div class="logo-card"><div class="logo-mark">M</div>Mahindra Finance</div>
+    <div class="logo-card"><div class="logo-mark">C</div>Cholamandalam Finance</div>
+    <div class="logo-card"><div class="logo-mark">MF</div>Muthoot Finance</div>
+  </div>
+  <p class="small" style="text-align:center;margin-top:14px">
+    Names are displayed for general information only. Availability, eligibility and lending decisions are determined by the respective lender. UM BUSINESS does not represent that every listed institution is its partner.
+  </p>
+</section>
 
-#um-emi-calculator h2 {
-  color: #092b59;
-  text-align: center;
-  margin: 5px 0 10px;
-}
+<section class="container" id="apply">
+  <h2 class="section-title">Loan Application</h2>
+  <div class="form-card">
+    <div id="applyMessage" class="message"></div>
+    <p class="small">Please register or login before submitting your loan enquiry.</p>
+    <form id="applicationForm">
+      <label>Full Name</label>
+      <input id="customerName" required maxlength="80" placeholder="Enter your full name">
+      <label>Mobile Number</label>
+      <input id="phone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number">
+      <label>Loan Type</label>
+      <select id="loanType" required>
+        <option value="">Select Loan Type</option>
+        <option>Personal Loan</option>
+        <option>Used Car Loan</option>
+        <option>Loan Against Property</option>
+      </select>
+      <label>Required Loan Amount (₹)</label>
+      <input id="loanAmount" type="number" min="10000" max="100000000" required placeholder="Enter amount">
+      <label>City</label>
+      <input id="city" required maxlength="80" placeholder="Enter your city">
+      <label>Additional Details (Optional)</label>
+      <textarea id="details" maxlength="500" placeholder="Write your requirements"></textarea>
+      <button class="btn btn-blue" id="submitApplication" type="submit">Submit Application</button>
+    </form>
+  </div>
+</section>
 
-#um-emi-calculator > .emi-box > p {
-  text-align: center;
-  color: #667085;
-  margin-bottom: 22px;
-}
+<section class="container" id="account">
+  <h2 class="section-title">Customer Login / Registration</h2>
+  <div class="form-card">
+    <div id="authMessage" class="message"></div>
+    <div id="authArea">
+      <label>Full Name (Registration only)</label>
+      <input id="authName" maxlength="80" placeholder="Your name">
+      <label>Email Address</label>
+      <input id="authEmail" type="email" required placeholder="Enter email">
+      <label>Password</label>
+      <input id="authPassword" type="password" minlength="6" required placeholder="Minimum 6 characters">
+      <div class="grid">
+        <button class="btn btn-blue" id="registerBtn" type="button">Create Account</button>
+        <button class="btn" id="loginBtn" type="button">Login</button>
+      </div>
+    </div>
+    <div id="loggedArea" class="hidden">
+      <p id="userInfo"></p>
+      <button class="btn btn-blue" id="logoutBtn" type="button">Logout</button>
+      <h3>Your Loan Applications</h3>
+      <div id="myApplications"></div>
+    </div>
+  </div>
+</section>
 
-#um-emi-calculator label {
-  display: block;
-  color: #173b68;
-  font-weight: 600;
-  margin: 15px 0 7px;
-}
+<section class="container hidden" id="adminSection">
+  <h2 class="section-title">Admin Panel</h2>
+  <div class="form-card">
+    <p><b>Admin Dashboard</b></p>
+    <div id="adminMessage" class="message"></div>
+    <button class="btn btn-blue" id="refreshAdmin" type="button">Refresh Applications</button>
+    <div id="allApplications"></div>
+  </div>
+</section>
 
-#um-emi-calculator input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  box-sizing: border-box;
-  font-size: 16px;
-}
+<!-- EMI Calculator at the bottom -->
+<section class="container" id="emi">
+  <h2 class="section-title">EMI Calculator</h2>
+  <div class="form-card">
+    <label>Loan Amount (₹)</label>
+    <input type="number" id="emiAmount" value="500000" min="1000">
+    <label>Annual Interest Rate (%)</label>
+    <input type="number" id="emiRate" value="12" min="0" max="50" step="0.1">
+    <label>Loan Tenure (Months)</label>
+    <input type="number" id="emiMonths" value="60" min="1" max="360">
+    <button class="btn btn-blue" id="calculateEmi" type="button">Calculate EMI</button>
+    <div class="card" style="margin-top:17px">
+      <p>Monthly EMI: <b id="emiResult">₹0</b></p>
+      <p>Total Interest: <b id="interestResult">₹0</b></p>
+      <p>Total Payment: <b id="totalResult">₹0</b></p>
+    </div>
+    <p class="small">Illustrative calculation only. Actual EMI may vary according to lender terms, fees and applicable interest rate.</p>
+  </div>
+</section>
 
-#um-emi-calculator button {
-  width: 100%;
-  padding: 13px;
-  margin-top: 20px;
-  background: #092b59;
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
+<footer>
+  <h3>UM BUSINESS</h3>
+  <p>Finance Advisor</p>
+  <p>Loan enquiry assistance for customers.</p>
+  <p>Loan approval, interest rates and disbursal are subject to lender eligibility, verification and policies.</p>
+  <p>© 2026 UM BUSINESS. All Rights Reserved.</p>
+</footer>
 
-#um-emi-calculator button:hover {
-  background: #bd963e;
-}
-
-#um-emi-calculator .emi-result {
-  background: #092b59;
-  color: white;
-  padding: 18px;
-  margin-top: 20px;
-  border-radius: 12px;
-  text-align: center;
-}
-
-#um-emi-calculator .emi-result h2 {
-  color: #f2ca70;
-  font-size: 30px;
-  margin: 8px 0 15px;
-}
-
-#um-emi-calculator .emi-details {
-  border-top: 1px solid #536b8b;
-  padding-top: 10px;
-  text-align: left;
-}
-
-#um-emi-calculator .emi-details p {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 13px;
-}
-
-#um-emi-calculator small {
-  display: block;
-  color: #667085;
-  margin-top: 15px;
-  line-height: 1.5;
-}
-</style>
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-function calculateUMEMI() {
-  const amount = Number(document.getElementById("emiAmount").value);
-  const rate = Number(document.getElementById("emiRate").value);
-  const years = Number(document.getElementById("emiYears").value);
+const firebaseConfig = {
+  apiKey: "AIzaSyDH_c9nD8EYEIsw2sFtak2rIazDC2Ncekc",
+  authDomain: "um-business-loan.firebaseapp.com",
+  projectId: "um-business-loan",
+  storageBucket: "um-business-loan.firebasestorage.app",
+  messagingSenderId: "463738674680",
+  appId: "1:463738674680:web:4402ed6752b934f5beca0d",
+  measurementId: "G-CKC0YCFD55"
+};
 
-  if (!Number.isFinite(amount) || !Number.isFinite(rate) ||
-      !Number.isFinite(years) || amount <= 0 || rate < 0 || years <= 0) {
-    alert("Please enter valid loan details.");
+const ADMIN_UID = "0oeScbCSDIYAAXCcUzXG0J4aZZp1";
+
+let auth;
+let db;
+let currentUser = null;
+let isAdmin = false;
+
+const $ = id => document.getElementById(id);
+
+function showMessage(id, message, type) {
+  const el = $(id);
+  el.textContent = message;
+  el.className = "message " + type;
+}
+
+function clearMessage(id) {
+  const el = $(id);
+  el.textContent = "";
+  el.className = "message";
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function formatMoney(value) {
+  return Number(value || 0).toLocaleString("en-IN", {
+    style:"currency",
+    currency:"INR",
+    maximumFractionDigits:0
+  });
+}
+
+try {
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
+  auth = firebase.auth();
+  db = firebase.firestore();
+} catch (error) {
+  console.error(error);
+  showMessage("authMessage", "Firebase setup error: " + error.message, "error");
+}
+
+// Register customer
+$("registerBtn").addEventListener("click", async () => {
+  clearMessage("authMessage");
+  const name = $("authName").value.trim();
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+
+  if (!name || !email || password.length < 6) {
+    showMessage("authMessage", "Name, valid email and minimum 6-character password are required.", "error");
     return;
   }
 
-  const months = years * 12;
-  const monthlyRate = rate / 1200;
+  try {
+    const result = await auth.createUserWithEmailAndPassword(email, password);
+    await result.user.updateProfile({displayName:name});
+    showMessage("authMessage", "Account created successfully.", "success");
+  } catch (error) {
+    showMessage("authMessage", error.message, "error");
+  }
+});
 
-  const emi = monthlyRate === 0
-    ? amount / months
-    : amount * monthlyRate * Math.pow(1 + monthlyRate, months) /
-      (Math.pow(1 + monthlyRate, months) - 1);
+// Login customer/admin
+$("loginBtn").addEventListener("click", async () => {
+  clearMessage("authMessage");
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
 
-  const total = emi * months;
-  const interest = total - amount;
+  if (!email || !password) {
+    showMessage("authMessage", "Enter email and password.", "error");
+    return;
+  }
 
-  const format = value => "₹" + Math.round(value).toLocaleString("en-IN");
+  try {
+    await auth.signInWithEmailAndPassword(email, password);
+    showMessage("authMessage", "Login successful.", "success");
+  } catch (error) {
+    showMessage("authMessage", error.message, "error");
+  }
+});
 
-  document.getElementById("emiMonthly").textContent = format(emi);
-  document.getElementById("emiInterest").textContent = format(interest);
-  document.getElementById("emiTotal").textContent = format(total);
+// Logout
+$("logoutBtn").addEventListener("click", async () => {
+  try {
+    await auth.signOut();
+    showMessage("authMessage", "You have logged out.", "info");
+  } catch (error) {
+    showMessage("authMessage", error.message, "error");
+  }
+});
+
+// Auth state
+auth.onAuthStateChanged(async user => {
+  currentUser = user;
+  isAdmin = !!user && user.uid === ADMIN_UID;
+
+  $("authArea").classList.toggle("hidden", !!user);
+  $("loggedArea").classList.toggle("hidden", !user);
+  $("adminSection").classList.toggle("hidden", !isAdmin);
+
+  if (!user) {
+    $("userInfo").textContent = "";
+    $("myApplications").innerHTML = "";
+    $("allApplications").innerHTML = "";
+    return;
+  }
+
+  $("userInfo").textContent = "Logged in: " + (user.email || "");
+  await loadMyApplications();
+
+  if (isAdmin) {
+    await loadAllApplications();
+  }
+});
+
+// Submit application
+$("applicationForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearMessage("applyMessage");
+
+  if (!currentUser) {
+    showMessage("applyMessage", "Please create an account or login before applying.", "error");
+    return;
+  }
+
+  const name = $("customerName").value.trim();
+  const phone = $("phone").value.trim();
+  const loanType = $("loanType").value;
+  const amount = Number($("loanAmount").value);
+  const city = $("city").value.trim();
+  const details = $("details").value.trim();
+
+  if (!/^[6-9][0-9]{9}$/.test(phone)) {
+    showMessage("applyMessage", "Enter a valid 10-digit Indian mobile number.", "error");
+    return;
+  }
+
+  if (!Number.isFinite(amount) || amount < 10000 || amount > 100000000) {
+    showMessage("applyMessage", "Enter a valid loan amount.", "error");
+    return;
+  }
+
+  const button = $("submitApplication");
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  try {
+    await db.collection("loan_applications").add({
+      uid: currentUser.uid,
+      customerName: name,
+      phone: phone,
+      loanType: loanType,
+      loanAmount: amount,
+      city: city,
+      details: details,
+      status: "New",
+      remarks: "",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    $("applicationForm").reset();
+    showMessage("applyMessage", "Application submitted successfully. You can track its status in My Account.", "success");
+    await loadMyApplications();
+
+    if (isAdmin) {
+      await loadAllApplications();
+    }
+  } catch (error) {
+    showMessage("applyMessage", "Application error: " + error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit Application";
+  }
+});
+
+// Customer application list
+async function loadMyApplications() {
+  if (!currentUser) return;
+
+  $("myApplications").innerHTML = "<p>Loading applications...</p>";
+
+  try {
+    const snapshot = await db.collection("loan_applications")
+      .where("uid", "==", currentUser.uid)
+      .get();
+
+    if (snapshot.empty) {
+      $("myApplications").innerHTML = "<p>No applications found yet.</p>";
+      return;
+    }
+
+    const docs = [];
+    snapshot.forEach(doc => docs.push({id:doc.id, ...doc.data()}));
+    docs.sort((a,b) => {
+      const at = a.createdAt?.seconds || 0;
+      const bt = b.createdAt?.seconds || 0;
+      return bt - at;
+    });
+
+    $("myApplications").innerHTML = docs.map(app => `
+      <div class="application">
+        <p><b>Application ID:</b> ${escapeHTML(app.id)}</p>
+        <p><b>Loan:</b> ${escapeHTML(app.loanType)}</p>
+        <p><b>Amount:</b> ${formatMoney(app.loanAmount)}</p>
+        <p><b>Status:</b> <span class="status">${escapeHTML(app.status || "New")}</span></p>
+        <p><b>Remarks:</b> ${escapeHTML(app.remarks || "No remarks yet")}</p>
+      </div>
+    `).join("");
+  } catch (error) {
+    $("myApplications").innerHTML = "<p>Unable to load applications: " + escapeHTML(error.message) + "</p>";
+  }
 }
 
-calculateUMEMI();
+// Admin application list
+async function loadAllApplications() {
+  if (!isAdmin) return;
+
+  $("allApplications").innerHTML = "<p>Loading applications...</p>";
+
+  try {
+    const snapshot = await db.collection("loan_applications").get();
+
+    if (snapshot.empty) {
+      $("allApplications").innerHTML = "<p>No applications found.</p>";
+      return;
+    }
+
+    const docs = [];
+    snapshot.forEach(doc => docs.push({id:doc.id, ...doc.data()}));
+    docs.sort((a,b) => {
+      const at = a.createdAt?.seconds || 0;
+      const bt = b.createdAt?.seconds || 0;
+      return bt - at;
+    });
+
+    $("allApplications").innerHTML = docs.map(app => `
+      <div class="application" data-app-id="${escapeHTML(app.id)}">
+        <p><b>Application ID:</b> ${escapeHTML(app.id)}</p>
+        <p><b>Customer:</b> ${escapeHTML(app.customerName)}</p>
+        <p><b>Phone:</b> ${escapeHTML(app.phone)}</p>
+        <p><b>Loan:</b> ${escapeHTML(app.loanType)}</p>
+        <p><b>Amount:</b> ${formatMoney(app.loanAmount)}</p>
+        <p><b>City:</b> ${escapeHTML(app.city)}</p>
+        <p><b>Details:</b> ${escapeHTML(app.details || "-")}</p>
+        <p><b>Current Status:</b> ${escapeHTML(app.status || "New")}</p>
+        <p><b>Current Remarks:</b> ${escapeHTML(app.remarks || "-")}</p>
+        <label>Update Status</label>
+        <select class="admin-status">
+          ${["New","Under Review","Documents Required","Approved","Rejected","Disbursed"].map(status =>
+            `<option value="${status}" ${app.status === status ? "selected" : ""}>${status}</option>`
+          ).join("")}
+        </select>
+        <label>Admin Remarks</label>
+        <textarea class="admin-remarks" maxlength="500" placeholder="Enter remarks">${escapeHTML(app.remarks || "")}</textarea>
+        <button class="btn btn-blue save-app" type="button">Save Update</button>
+        <a href="tel:${escapeHTML(app.phone)}"><button class="btn" type="button">Call Customer</button></a>
+      </div>
+    `).join("");
+
+    document.querySelectorAll(".save-app").forEach(button => {
+      button.addEventListener("click", async () => {
+        const card = button.closest(".application");
+        const appId = card.dataset.appId;
+        const status = card.querySelector(".admin-status").value;
+        const remarks = card.querySelector(".admin-remarks").value.trim();
+
+        button.disabled = true;
+        button.textContent = "Saving...";
+
+        try {
+          await db.collection("loan_applications").doc(appId).update({
+            status: status,
+            remarks: remarks,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+
+          showMessage("adminMessage", "Application updated successfully.", "success");
+          await loadAllApplications();
+        } catch (error) {
+          showMessage("adminMessage", "Update failed: " + error.message, "error");
+          button.disabled = false;
+          button.textContent = "Save Update";
+        }
+      });
+    });
+
+  } catch (error) {
+    $("allApplications").innerHTML = "<p>Unable to load applications: " + escapeHTML(error.message) + "</p>";
+  }
+}
+
+$("refreshAdmin").addEventListener("click", loadAllApplications);
+
+// EMI Calculator
+function calculateEMI() {
+  const principal = Number($("emiAmount").value);
+  const annualRate = Number($("emiRate").value);
+  const months = Number($("emiMonths").value);
+
+  if (!Number.isFinite(principal) || principal <= 0 ||
+      !Number.isFinite(annualRate) || annualRate < 0 ||
+      !Number.isInteger(months) || months <= 0) {
+    $("emiResult").textContent = "Enter valid values";
+    $("interestResult").textContent = "-";
+    $("totalResult").textContent = "-";
+    return;
+  }
+
+  const monthlyRate = annualRate / 12 / 100;
+  let emi;
+
+  if (monthlyRate === 0) {
+    emi = principal / months;
+  } else {
+    const factor = Math.pow(1 + monthlyRate, months);
+    emi = principal * monthlyRate * factor / (factor - 1);
+  }
+
+  const total = emi * months;
+  const interest = total - principal;
+
+  $("emiResult").textContent = formatMoney(emi);
+  $("interestResult").textContent = formatMoney(interest);
+  $("totalResult").textContent = formatMoney(total);
+}
+
+$("calculateEmi").addEventListener("click", calculateEMI);
+calculateEMI();
 </script>
+</body>
+</html>
