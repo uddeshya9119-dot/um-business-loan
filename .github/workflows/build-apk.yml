@@ -7,6 +7,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         include:
           - id: customer
@@ -23,8 +24,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-
-      - uses: android-actions/setup-android@v3
 
       - uses: gradle/actions/setup-gradle@v4
         with:
@@ -110,6 +109,7 @@ jobs:
 
           public class MainActivity extends Activity {
             WebView web;
+
             @Override
             public void onCreate(Bundle state) {
               super.onCreate(state);
@@ -132,6 +132,7 @@ jobs:
               });
               web.loadUrl("https://uddeshya9119-dot.github.io/um-business-loan/$APP_PAGE");
             }
+
             @Override
             public void onBackPressed() {
               if (web.canGoBack()) web.goBack();
@@ -141,9 +142,11 @@ jobs:
           EOF
 
       - name: Build APK
-        run: gradle :app:assembleDebug
+        run: gradle :app:assembleDebug --stacktrace
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: UM-Business-${{ matrix.id }}
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
