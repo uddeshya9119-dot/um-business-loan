@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UM BUSINESS | Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#102b4b}
+header{background:#09264b;color:white;padding:22px;text-align:center}
+header b{color:#d6ad55}
+main{max-width:850px;margin:auto;padding:18px}
+.card{background:white;border:1px solid #dce4ee;border-radius:14px;padding:20px;margin:15px 0}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;margin:8px 0 14px;font-size:16px}
+button{background:#09264b;color:white;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;font-size:15px}
+button:disabled{opacity:.6}
+.gold{background:#d6ad55;color:#09264b}
+label{font-size:14px;font-weight:bold}
+.hidden{display:none!important}
+#message{white-space:pre-wrap;overflow-wrap:anywhere}
+a{color:#174d82}
+p{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header>
+<h2>UM <b>BUSINESS</b></h2>
+Admin Dashboard
+</header>
+<main>
+<p><a href="index.html">Back to Customer Website</a></p>
+<p id="message" role="status"></p>
+<section id="login" class="card">
+<h2>Admin Login</h2>
+<form id="loginForm">
+<label>Email</label>
+<input id="email" type="email" required autocomplete="username">
+<label>Password</label>
+<input id="password" type="password" required autocomplete="current-password">
+<button class="gold" type="submit">Login</button>
+</form>
+<p><button id="reset" type="button">Reset Password</button></p>
+</section>
+<section id="dashboard" class="hidden">
+<div class="card">
+<h2>Loan Applications</h2>
+<p id="count"></p>
+<button id="refresh">Refresh</button>
+<button id="logout">Logout</button>
+</div>
+<div id="applications"></div>
+</section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const config = {
+  apiKey:"AIzaSyDH_c9nD8EYEIsw2sFtak2rIazDC2Ncekc",
+  authDomain:"um-business-loan.firebaseapp.com",
+  projectId:"um-business-loan",
+  storageBucket:"um-business-loan.firebasestorage.app",
+  messagingSenderId:"463738674680",
+  appId:"1:463738674680:web:4402ed6752b934f5beca0d"
+};
+firebase.initializeApp(config);
+const auth = firebase.auth();
+const db = firebase.firestore();
+const adminUID = "0oeScbCSDIYAAXCcUzXG0J4aZZp1";
+const $ = id => document.getElementById(id);
+const msg = text => $("message").textContent = text;
+const statuses = ["New","Under Review","Documents Required","Approved","Rejected","Disbursed"];
+function element(tag, text) {
+  const node = document.createElement(tag);
+  if(text !== undefined) node.textContent = text;
+  return node;
+}
+$("loginForm").onsubmit = async e => {
+  e.preventDefault();
+  msg("Logging in...");
+  try {
+    await auth.signInWithEmailAndPassword(
+      $("email").value.trim(), $("password").value
+    );
+    $("password").value = "";
+  } catch(err) {
+    msg(err.message);
+  }
+};
+$("reset").onclick = async () => {
+  const email = $("email").value.trim();
+  if(!$("email").reportValidity()) return;
+  try {
+    await auth.sendPasswordResetEmail(email);
+    msg("Reset email requested. Check inbox and spam.");
+  } catch(err) { msg(err.message); }
+};
+$("logout").onclick = () => auth.signOut();
+auth.onAuthStateChanged(async user => {
+  const admin = !!user && user.uid === adminUID;
+  $("login").classList.toggle("hidden",admin);
+  $("dashboard").classList.toggle("hidden",!admin);
+  $("applications").replaceChildren();
+  if(admin) {
+    msg("Admin logged in.");
+    await loadApplications();
+  } else if(user) {
+    msg("This account is not the admin account.");
+    await auth.signOut();
+  }
+});
+async function loadApplications() {
+  if(!auth.currentUser || auth.currentUser.uid !== adminUID) return;
+  const area = $("applications");
+  area.replaceChildren(element("p","Loading..."));
+  try {
+    const snap = await db.collection("loan_applications").get();
+    if(!auth.currentUser || auth.currentUser.uid !== adminUID) return;
+    area.replaceChildren();
+    $("count").textContent = "Total applications: " + snap.size;
+    if(snap.empty) area.append(element("p","No applications yet."));
+    snap.forEach(doc => {
+      const a = doc.data();
+      const card = element("article");
+      card.className = "card";
+      card.append(element("h3",a.customerName || "Customer"));
+      for(const [label,value] of [
+        ["Application ID",doc.id],["Phone",a.phone],
+        ["Loan",a.loanType],["Amount",a.loanAmount],
+        ["City",a.city],["Details",a.details]
+      ]) card.append(element("p",label + ": " + (value ?? "-")));
+      const select = element("select");
+      statuses.forEach(s => {
+        const opt = element("option",s);
+        opt.value = s;
+        select.append(opt);
+      });
+      select.value = statuses.includes(a.status) ? a.status : "New";
+      const remarks = element("textarea");
+      remarks.rows = 3;
+      remarks.maxLength = 500;
+      remarks.value = a.remarks || "";
+      const save = element("button","Save Update");
+      save.className = "gold";
+      save.onclick = async () => {
+        save.disabled = true;
+        try {
+          await doc.ref.update({
+            status:select.value,
+            remarks:remarks.value.trim(),
+            updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+          });
+          msg("Application updated successfully.");
+        } catch(err) { msg(err.message); }
+        finally { save.disabled = false; }
+      };
+      card.append(element("label","Status"),select,
+        element("label","Remarks"),remarks,save);
+      const phone = String(a.phone || "");
+      if(/^[6-9][0-9]{9}$/.test(phone)) {
+        const call = element("a","Call Customer");
+        call.href = "tel:" + phone;
+        card.append(element("p"),call);
+      }
+      area.append(card);
+    });
+  } catch(err) {
+    area.replaceChildren(element("p",err.message));
+  }
+}
+$("refresh").onclick = loadApplications;
+</script>
+</body>
+</html>
