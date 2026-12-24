@@ -1,185 +1,193 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UM Business | Loan Services</title>
+<title>UM BUSINESS | Loan Services</title>
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,sans-serif;background:#edf7ff;color:#062654}
-a{color:inherit;text-decoration:none}
-header{background:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-size:clamp(26px,4vw,52px);font-weight:900;letter-spacing:-2px;line-height:1}
-.brand small{display:block;font-size:clamp(10px,1.4vw,16px);letter-spacing:0;margin-top:6px}
-.mark{color:#ffac00}
-.btn{display:inline-block;border:0;border-radius:30px;background:#ffcb05;color:#05285d;font-size:16px;font-weight:800;padding:14px 22px;cursor:pointer;text-align:center}
-.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;background:linear-gradient(120deg,#eaf7ff,#a9d8ff);overflow:hidden}
-.copy{padding:38px 5vw}
-.tag{font-weight:800;color:#0757a6;font-size:15px}
-h1{font-size:clamp(42px,6.5vw,96px);line-height:1;margin:15px 0;color:#062d68;letter-spacing:-2px}
-h1 span{color:#075bbb}
-.copy p{font-size:clamp(17px,2vw,27px);font-weight:700;line-height:1.35}
-.family{width:100%;height:100%;min-height:380px;max-height:530px;object-fit:cover;object-position:center}
-section{padding:32px 5%}
-h2{text-align:center;margin:0 0 22px;font-size:clamp(25px,3.5vw,42px)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:white;border:2px solid #c2dcf5;border-radius:22px;overflow:hidden;box-shadow:0 6px 18px #06265419;display:flex;flex-direction:column}
-.card h3{background:#ffcb05;margin:0;text-align:center;padding:13px 8px;font-size:clamp(20px,2.4vw,32px)}
-.card img{width:100%;height:clamp(190px,21vw,310px);object-fit:cover}
-.details{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
-.details p{margin:0;font-size:18px;font-weight:700}
-.features{background:#073574;color:white;border-radius:12px;padding:14px;line-height:1.8;font-weight:700}
-.details button{margin-top:auto;background:#073574;color:white}
-.trust{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;background:#073574;color:white;padding:22px;font-weight:700}
-.panel{max-width:620px;margin:auto;background:white;border-radius:20px;padding:24px;box-shadow:0 4px 20px #06265415}
-label{display:block;font-weight:700;margin:12px 0 6px}
-input,select{width:100%;padding:13px;border:1px solid #adc6df;border-radius:10px;font:inherit;background:white}
-.panel .btn{width:100%;margin-top:18px}
-.result{margin-top:18px;background:#e6f2ff;border-radius:12px;padding:16px;text-align:center}
-.result strong{display:block;font-size:30px}
-footer{background:#052653;color:white;text-align:center;padding:28px 12px;line-height:1.8}
-footer a{text-decoration:underline}
-@media(max-width:700px){
-header{padding:14px 4%}
-header .btn{font-size:13px;padding:10px 14px}
-.hero{grid-template-columns:1fr}
-.copy{padding:22px 5% 12px}
-h1{font-size:46px}
-.family{height:260px;min-height:0;object-position:center 40%}
-section{padding:24px 4%}
-.cards{grid-template-columns:1fr}
-.card img{height:220px}
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f6ff;color:#102b4b}
+header{background:#09264b;color:white;padding:20px;text-align:center}
+header h1{margin:0;font-size:32px}
+header b{color:#ffd05b}
+header p{margin:6px 0 0}
+main{max-width:1000px;margin:auto;padding:16px}
+.hero{background:#124b92;color:white;border-radius:20px;overflow:hidden}
+.hero img{width:100%;height:250px;object-fit:cover;display:block}
+.hero-text{padding:22px}
+.hero h2{font-size:30px;margin:0 0 10px}
+h2{margin:0 0 14px}
+section{margin:26px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card,.panel{background:white;border:1px solid #d9e4f2;border-radius:16px;overflow:hidden}
+.card img{width:100%;height:155px;object-fit:cover}
+.card-body,.panel{padding:18px}
+.card h3{margin:0 0 8px}
+button{border:0;border-radius:9px;background:#ffd05b;color:#09264b;font-size:16px;font-weight:bold;padding:13px 18px;cursor:pointer}
+button:disabled{opacity:.6}
+.card button{width:100%}
+.banks{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+.bank{background:white;border:1px solid #d9e4f2;border-radius:12px;padding:12px;text-align:center;font-weight:bold;font-size:14px}
+.bank img{display:block;width:100%;height:42px;object-fit:contain;margin-bottom:8px}
+label{display:block;font-weight:bold;font-size:14px;margin:10px 0 5px}
+input,select{width:100%;border:1px solid #b8c9df;border-radius:8px;padding:12px;font-size:16px;background:white;color:#102b4b}
+form button{width:100%;margin-top:16px}
+#message{white-space:pre-wrap;font-weight:bold}
+footer{text-align:center;background:#09264b;color:white;padding:20px;font-size:13px}
+small{display:block;line-height:1.5}
 </style>
 </head>
 <body>
 <header>
-<div class="brand"><span class="mark">UM</span> Business
-<small>Finance Advisor & Loan Services</small></div>
-<a class="btn" href="#apply">Apply Now</a>
+<h1>UM <b>BUSINESS</b></h1>
+<p>Finance Advisor</p>
 </header>
+<main>
 <div class="hero">
-<div class="copy">
-<div class="tag">YOUR DREAMS, OUR SUPPORT</div>
-<h1>Finance Made <span>Simple</span></h1>
-<p>Get the right loan for a better tomorrow.</p>
-<a class="btn" href="#loans">Explore Loans ↓</a>
+<img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1200&q=85" alt="Happy family">
+<div class="hero-text">
+<h2>Loan Services</h2>
+<p>Personal, home and used car loan assistance.</p>
+<button type="button" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})">Apply Now</button>
 </div>
-<img class="family"
-src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1400&q=90"
-alt="Family with parents and children">
 </div>
 
-<section id="loans">
-<h2>Our Loan Services</h2>
+<section>
+<h2>Our Loan Products</h2>
 <div class="cards">
 <article class="card">
+<img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=700&q=85" alt="Car">
+<div class="card-body">
 <h3>Used Car Loan</h3>
-<img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900&q=85" alt="Car">
-<div class="details">
-<p>Drive your dream car</p>
-<div class="features">✓ Pre-owned car finance<br>✓ EMI planning</div>
-<button class="btn" onclick="choose('Used Car Loan')">Apply Now</button>
+<button onclick="chooseLoan('Used Car Loan')">Apply Now</button>
 </div>
 </article>
 <article class="card">
+<img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700&q=85" alt="Finance documents">
+<div class="card-body">
 <h3>Personal Loan</h3>
-<img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&q=85" alt="Personal finance">
-<div class="details">
-<p>For your personal needs</p>
-<div class="features">✓ Loan guidance<br>✓ Document assistance</div>
-<button class="btn" onclick="choose('Personal Loan')">Apply Now</button>
+<button onclick="chooseLoan('Personal Loan')">Apply Now</button>
 </div>
 </article>
 <article class="card">
+<img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700&q=85" alt="Home">
+<div class="card-body">
 <h3>Home Loan</h3>
-<img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=85" alt="Modern home">
-<div class="details">
-<p>Apna ghar, apna sapna</p>
-<div class="features">✓ Home finance options<br>✓ Repayment planning</div>
-<button class="btn" onclick="choose('Home Loan')">Apply Now</button>
+<button onclick="chooseLoan('Home Loan')">Apply Now</button>
 </div>
 </article>
 </div>
-</section>
-
-<div class="trust">
-<span>✓ Loan Guidance</span>
-<span>✓ Document Support</span>
-<span>✓ EMI Planning</span>
-</div>
-
-<section id="apply">
-<h2>Apply for a Loan</h2>
-<form class="panel" id="inquiry">
-<label for="name">Full Name</label>
-<input id="name" required placeholder="Enter your name">
-<label for="phone">Mobile Number</label>
-<input id="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 digit number">
-<label for="type">Loan Type</label>
-<select id="type" required>
-<option value="">Select loan</option>
-<option>Used Car Loan</option>
-<option>Personal Loan</option>
-<option>Home Loan</option>
-</select>
-<label for="amount">Loan Amount (₹)</label>
-<input id="amount" type="number" min="1000" required>
-<label for="city">City</label>
-<input id="city" required placeholder="Enter city">
-<button class="btn" type="submit">Send on WhatsApp</button>
-<p style="font-size:12px">Please send the message in WhatsApp to submit your inquiry. Approval is subject to lender policies.</p>
-</form>
 </section>
 
 <section>
-<h2>EMI Calculator</h2>
-<div class="panel">
-<label for="p">Loan Amount (₹)</label>
-<input id="p" type="number" min="1" value="500000">
-<label for="r">Annual Interest Rate (%)</label>
-<input id="r" type="number" min="0" step=".01" value="12">
-<label for="n">Tenure (Months)</label>
-<input id="n" type="number" min="1" value="60">
-<div class="result">Estimated Monthly EMI<strong id="emi">—</strong></div>
+<h2>Private Banks & NBFCs</h2>
+<div class="banks">
+<div class="bank"><img src="https://www.google.com/s2/favicons?domain=hdfcbank.com&sz=128" alt="">HDFC Bank</div>
+<div class="bank"><img src="https://www.google.com/s2/favicons?domain=icicibank.com&sz=128" alt="">ICICI Bank</div>
+<div class="bank"><img src="https://www.google.com/s2/favicons?domain=axisbank.com&sz=128" alt="">Axis Bank</div>
+<div class="bank"><img src="https://www.google.com/s2/favicons?domain=kotak.com&sz=128" alt="">Kotak Bank</div>
+<div class="bank"><img src="https://www.google.com/s2/favicons?domain=bajajfinserv.in&sz=128" alt="">Bajaj Finance</div>
+<div class="bank"><img src="https://www.google.com/s2/favicons?domain=tatacapital.com&sz=128" alt="">Tata Capital</div>
 </div>
+<small>Names and logos are for reference. Loan availability depends on lender policy and eligibility.</small>
 </section>
-<footer>
-<b style="font-size:26px">UM Business</b><br>
-Finance Advisor & Loan Services<br>
-<a href="https://www.umbusiness.in">www.umbusiness.in</a><br>
-<a href="mailto:support@umbusiness.in">support@umbusiness.in</a>
-</footer>
+
+<section id="apply" class="panel">
+<h2>Loan Application</h2>
+<form id="loanForm">
+<label for="name">Full Name</label>
+<input id="name" required maxlength="100" placeholder="Enter full name">
+<label for="phone">Mobile Number</label>
+<input id="phone" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required placeholder="10-digit mobile number">
+<label for="loanType">Loan Type</label>
+<select id="loanType" required>
+<option value="">Select loan</option>
+<option>Personal Loan</option>
+<option>Used Car Loan</option>
+<option>Home Loan</option>
+</select>
+<label for="amount">Loan Amount (₹)</label>
+<input id="amount" type="number" min="1000" required placeholder="Enter amount">
+<label for="city">City</label>
+<input id="city" required maxlength="100" placeholder="Enter city">
+<label><input id="consent" type="checkbox" required style="width:auto"> I agree to be contacted regarding this loan enquiry.</label>
+<button id="submit" type="submit">Submit Application</button>
+<p id="message" role="status"></p>
+</form>
+</section>
+
+<section class="panel">
+<h2>EMI Calculator</h2>
+<label for="principal">Loan Amount (₹)</label>
+<input id="principal" type="number" min="1" value="500000">
+<label for="rate">Annual Interest Rate (%)</label>
+<input id="rate" type="number" min="0" step="0.01" value="12">
+<label for="months">Tenure (Months)</label>
+<input id="months" type="number" min="1" step="1" value="60">
+<p>Estimated Monthly EMI: <strong id="emi">—</strong></p>
+<small>Illustrative calculation only. Actual terms depend on the lender.</small>
+</section>
+</main>
+<footer>© UM Business | Finance Advisor</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const el=id=>document.getElementById(id);
-function choose(type){
- el('type').value=type;
- el('apply').scrollIntoView({behavior:'smooth'});
+const config = {
+  apiKey:"AIzaSyDH_c9nD8EYEIsw2sFtak2rIazDC2Ncekc",
+  authDomain:"um-business-loan.firebaseapp.com",
+  projectId:"um-business-loan",
+  storageBucket:"um-business-loan.firebasestorage.app",
+  messagingSenderId:"463738674680",
+  appId:"1:463738674680:web:4402ed6752b934f5beca0d"
+};
+firebase.initializeApp(config);
+const db = firebase.firestore();
+const $ = id => document.getElementById(id);
+
+function chooseLoan(type){
+  $("loanType").value = type;
+  $("apply").scrollIntoView({behavior:"smooth"});
 }
-el('inquiry').addEventListener('submit',e=>{
- e.preventDefault();
- const msg=`UM Business Loan Inquiry
-Name: ${el('name').value}
-Mobile: ${el('phone').value}
-Loan: ${el('type').value}
-Amount: ₹${el('amount').value}
-City: ${el('city').value}`;
- window.open('https://wa.me/918920755854?text='+encodeURIComponent(msg),'_blank','noopener');
+
+$("loanForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const button = $("submit");
+  const message = $("message");
+  button.disabled = true;
+  message.textContent = "Submitting...";
+  try{
+    await db.collection("leads").add({
+      name:$("name").value.trim(),
+      phone:$("phone").value.trim(),
+      loanType:$("loanType").value,
+      amount:Number($("amount").value),
+      city:$("city").value.trim(),
+      status:"New",
+      createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+    $("loanForm").reset();
+    message.textContent = "Application Submitted! Thank you! Our finance advisor will contact you shortly. Subject to eligibility and lender policies.";
+  }catch(err){
+    message.textContent = "Application submit nahi hui: " + err.message;
+  }finally{
+    button.disabled = false;
+  }
 });
-function calc(){
- const p=Number(el('p').value);
- const r=Number(el('r').value)/1200;
- const n=Number(el('n').value);
- if(!el('p').value||!el('r').value||p<=0||r<0||n<=0){
- el('emi').textContent='—';return;
- }
- const v=r===0?p/n:p*r/(1-Math.pow(1+r,-n));
- el('emi').textContent='₹'+Math.round(v).toLocaleString('en-IN');
+
+function calculate(){
+  const p = Number($("principal").value);
+  const r = Number($("rate").value)/1200;
+  const n = Number($("months").value);
+  if(p<=0 || r<0 || n<=0){
+    $("emi").textContent = "—";
+    return;
+  }
+  const emi = r===0 ? p/n : p*r/(1-Math.pow(1+r,-n));
+  $("emi").textContent = "₹" + Math.round(emi).toLocaleString("en-IN");
 }
-['p','r','n'].forEach(id=>el(id).addEventListener('input',calc));
-calc();
+["principal","rate","months"].forEach(id=>$(id).addEventListener("input",calculate));
+calculate();
 </script>
 </body>
 </html>
