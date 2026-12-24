@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,6 +30,7 @@ Admin Dashboard
 <main>
 <p><a href="index.html">Back to Customer Website</a></p>
 <p id="message" role="status"></p>
+
 <section id="login" class="card">
 <h2>Admin Login</h2>
 <form id="loginForm">
@@ -42,6 +42,7 @@ Admin Dashboard
 </form>
 <p><button id="reset" type="button">Reset Password</button></p>
 </section>
+
 <section id="dashboard" class="hidden">
 <div class="card">
 <h2>Loan Applications</h2>
@@ -52,6 +53,7 @@ Admin Dashboard
 <div id="applications"></div>
 </section>
 </main>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -64,72 +66,115 @@ const config = {
   messagingSenderId:"463738674680",
   appId:"1:463738674680:web:4402ed6752b934f5beca0d"
 };
+
 firebase.initializeApp(config);
 const auth = firebase.auth();
 const db = firebase.firestore();
 const adminUID = "0oeScbCSDIYAAXCcUzXG0J4aZZp1";
+
 const $ = id => document.getElementById(id);
 const msg = text => $("message").textContent = text;
-const statuses = ["New","Under Review","Documents Required","Approved","Rejected","Disbursed"];
+const statuses = [
+  "New","Under Review","Documents Required",
+  "Approved","Rejected","Disbursed"
+];
+
+let unsubscribe = null;
+
 function element(tag, text) {
   const node = document.createElement(tag);
   if(text !== undefined) node.textContent = text;
   return node;
 }
+
 $("loginForm").onsubmit = async e => {
   e.preventDefault();
   msg("Logging in...");
   try {
     await auth.signInWithEmailAndPassword(
-      $("email").value.trim(), $("password").value
+      $("email").value.trim(),
+      $("password").value
     );
     $("password").value = "";
   } catch(err) {
     msg(err.message);
   }
 };
+
 $("reset").onclick = async () => {
-  const email = $("email").value.trim();
   if(!$("email").reportValidity()) return;
   try {
-    await auth.sendPasswordResetEmail(email);
+    await auth.sendPasswordResetEmail($("email").value.trim());
     msg("Reset email requested. Check inbox and spam.");
-  } catch(err) { msg(err.message); }
+  } catch(err) {
+    msg(err.message);
+  }
 };
+
 $("logout").onclick = () => auth.signOut();
+
 auth.onAuthStateChanged(async user => {
+  if(unsubscribe) {
+    unsubscribe();
+    unsubscribe = null;
+  }
+
   const admin = !!user && user.uid === adminUID;
   $("login").classList.toggle("hidden",admin);
   $("dashboard").classList.toggle("hidden",!admin);
   $("applications").replaceChildren();
+
   if(admin) {
     msg("Admin logged in.");
-    await loadApplications();
+    loadApplications();
   } else if(user) {
-    msg("This account is not the admin account.");
     await auth.signOut();
+    msg("This account is not the admin account.");
   }
 });
-async function loadApplications() {
+
+function loadApplications() {
   if(!auth.currentUser || auth.currentUser.uid !== adminUID) return;
+
+  if(unsubscribe) unsubscribe();
   const area = $("applications");
-  area.replaceChildren(element("p","Loading..."));
-  try {
-    const snap = await db.collection("loan_applications").get();
+  area.replaceChildren(element("p","Loading applications..."));
+
+  unsubscribe = db.collection("leads").onSnapshot(snap => {
     if(!auth.currentUser || auth.currentUser.uid !== adminUID) return;
+
     area.replaceChildren();
     $("count").textContent = "Total applications: " + snap.size;
-    if(snap.empty) area.append(element("p","No applications yet."));
-    snap.forEach(doc => {
+
+    if(snap.empty) {
+      area.append(element("p","No applications yet."));
+      return;
+    }
+
+    const docs = snap.docs.slice().sort((a,b) =>
+      (b.data().createdAt?.toMillis?.() || 0) -
+      (a.data().createdAt?.toMillis?.() || 0)
+    );
+
+    docs.forEach(doc => {
       const a = doc.data();
       const card = element("article");
       card.className = "card";
-      card.append(element("h3",a.customerName || "Customer"));
+      card.append(element("h3",a.name || a.customerName || "Customer"));
+
+      const date = a.createdAt?.toDate?.();
       for(const [label,value] of [
-        ["Application ID",doc.id],["Phone",a.phone],
-        ["Loan",a.loanType],["Amount",a.loanAmount],
-        ["City",a.city],["Details",a.details]
-      ]) card.append(element("p",label + ": " + (value ?? "-")));
+        ["Application ID",doc.id],
+        ["Phone",a.phone],
+        ["Loan",a.loanType],
+        ["Amount",a.amount ?? a.loanAmount],
+        ["City",a.city],
+        ["Date",date ? date.toLocaleString("en-IN") : "-"],
+        ["Details",a.details]
+      ]) {
+        card.append(element("p",label + ": " + (value ?? "-")));
+      }
+
       const select = element("select");
       statuses.forEach(s => {
         const opt = element("option",s);
@@ -137,10 +182,12 @@ async function loadApplications() {
         select.append(opt);
       });
       select.value = statuses.includes(a.status) ? a.status : "New";
+
       const remarks = element("textarea");
       remarks.rows = 3;
       remarks.maxLength = 500;
       remarks.value = a.remarks || "";
+
       const save = element("button","Save Update");
       save.className = "gold";
       save.onclick = async () => {
@@ -152,23 +199,33 @@ async function loadApplications() {
             updatedAt:firebase.firestore.FieldValue.serverTimestamp()
           });
           msg("Application updated successfully.");
-        } catch(err) { msg(err.message); }
-        finally { save.disabled = false; }
+        } catch(err) {
+          msg(err.message);
+        } finally {
+          save.disabled = false;
+        }
       };
-      card.append(element("label","Status"),select,
-        element("label","Remarks"),remarks,save);
-      const phone = String(a.phone || "");
+
+      card.append(
+        element("label","Status"),select,
+        element("label","Remarks"),remarks,save
+      );
+
+      const phone = String(a.phone || "").replace(/\s/g,"");
       if(/^[6-9][0-9]{9}$/.test(phone)) {
+        const p = element("p");
         const call = element("a","Call Customer");
         call.href = "tel:" + phone;
-        card.append(element("p"),call);
+        p.append(call);
+        card.append(p);
       }
       area.append(card);
     });
-  } catch(err) {
+  }, err => {
     area.replaceChildren(element("p",err.message));
-  }
+  });
 }
+
 $("refresh").onclick = loadApplications;
 </script>
 </body>
