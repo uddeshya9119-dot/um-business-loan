@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#090909"/><stop offset=".55" stop-color="#241b0d"/><stop offset="1" stop-color="#080808"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#f7df9b"/><stop offset="1" stop-color="#a87524"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#283d3c"/><stop offset="1" stop-color="#101b1c"/></linearGradient>
+</defs>
+<rect width="1400" height="760" fill="url(#bg)"/>
+<rect x="900" y="0" width="500" height="600" fill="url(#glass)" opacity=".8"/>
+<path d="M1000 0v600M1170 0v600M1325 0v600" stroke="#d5ad5d" stroke-width="7" opacity=".55"/>
+<path d="M0 580H1400V760H0Z" fill="#17130c"/>
+<path d="M0 600H1400" stroke="#c69a46" stroke-width="5"/>
+<rect x="90" y="95" width="330" height="360" rx="12" fill="#17130c" stroke="#a47a31" stroke-width="5"/>
+<path d="M120 145H390M120 240H390M120 335H390" stroke="#8e6a2d" stroke-width="4"/>
+<circle cx="340" cy="185" r="34" fill="url(#gold)"/>
+<rect x="125" y="370" width="250" height="18" rx="8" fill="#6d5125"/>
+<rect x="160" y="410" width="170" height="16" rx="8" fill="#6d5125"/>
+<!-- advisor -->
+<path d="M1000 635c10-150 65-245 160-245s150 95 160 245" fill="#111820" stroke="#c59b4b" stroke-width="5"/>
+<ellipse cx="1160" cy="310" rx="90" ry="112" fill="#9b6245"/>
+<path d="M1070 305c-18-115 50-170 120-160 82 12 92 95 60 155-12-60-42-82-83-83-35 2-66 30-97 88" fill="#16120f"/>
+<path d="M1100 410l60 90 62-90" fill="#f0e5cd"/>
+<path d="M1135 495l25 35 25-35" fill="#bd8b32"/>
+<!-- father -->
+<path d="M230 640c10-140 72-210 160-210s148 70 158 210" fill="#253c4a" stroke="#b28b49" stroke-width="4"/>
+<ellipse cx="390" cy="340" rx="82" ry="100" fill="#a66e4d"/>
+<path d="M310 335c-6-90 45-145 105-137 67 7 84 66 63 126-18-48-53-62-85-60-37 2-58 25-83 71" fill="#171311"/>
+<!-- mother -->
+<path d="M490 650c12-130 64-205 150-205s139 75 150 205" fill="#171717" stroke="#c5a05a" stroke-width="5"/>
+<ellipse cx="640" cy="355" rx="77" ry="96" fill="#b97858"/>
+<path d="M560 350c-14-110 45-160 105-146 75 17 80 87 52 144-11-48-39-75-80-76-35 0-59 28-77 78" fill="#17110f"/>
+<path d="M570 445q70 55 140 0l-18 115H590Z" fill="#d2b36e"/>
+<!-- child -->
+<path d="M650 650c7-100 48-155 110-155s103 55 110 155" fill="#d7a83d" stroke="#a67b2e" stroke-width="4"/>
+<ellipse cx="760" cy="420" rx="62" ry="76" fill="#b97b58"/>
+<path d="M700 415c-5-80 40-120 82-113 51 7 65 55 45 105-15-35-39-51-63-49-27 1-47 20-64 57" fill="#17110f"/>
+<!-- desk and tablet -->
+<path d="M180 640H1250L1330 730H100Z" fill="#302315" stroke="#bd9143" stroke-width="6"/>
+<rect x="745" y="550" width="250" height="150" rx="14" fill="#111" stroke="#d8b76e" stroke-width="7" transform="rotate(-5 870 625)"/>
+<rect x="770" y="570" width="200" height="108" rx="5" fill="#26363a" transform="rotate(-5 870 625)"/>
+<path d="M805 640l45-40 40 25 42-35" stroke="#e1bf72" stroke-width="8" fill="none"/>
+<rect x="420" y="605" width="170" height="100" rx="8" fill="#efe6d5" stroke="#b68a3a" stroke-width="5"/>
+<path d="M420 605l85-65 85 65" fill="#9d7737" stroke="#b68a3a" stroke-width="5"/>
+<rect x="465" y="650" width="32" height="55" fill="#74522a"/><rect x="520" y="640" width="35" height="35" fill="#5b8a9a"/>
+<path d="M90 675q40-80 90 0" fill="#315a39"/><path d="M135 675v-70" stroke="#a37b38" stroke-width="8"/>
+<circle cx="135" cy="590" r="44" fill="#386044"/>
+<g fill="#f3d58b" opacity=".9"><circle cx="1060" cy="100" r="4"/><circle cx="1085" cy="145" r="3"/><circle cx="1350" cy="80" r="4"/></g>
+</svg>
