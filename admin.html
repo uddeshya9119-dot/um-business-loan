@@ -140,7 +140,7 @@ function loadApplications() {
   const area = $("applications");
   area.replaceChildren(element("p","Loading applications..."));
 
-  unsubscribe = db.collection("leads").onSnapshot(snap => {
+  unsubscribe = db.collection("loan_applications").onSnapshot(snap => {
     if(!auth.currentUser || auth.currentUser.uid !== adminUID) return;
 
     area.replaceChildren();
