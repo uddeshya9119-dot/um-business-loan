@@ -10,54 +10,68 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5fa;color:#17243c}
-header{background:#101e38;color:white;padding:16px 5%;display:flex;align-items:center;gap:12px}
-.logo{width:48px;height:48px;background:linear-gradient(135deg,#f8db85,#b88526);color:#10213b;display:grid;place-items:center;border-radius:14px;font-size:22px;font-weight:900}
-.brand{font-size:23px;font-weight:800;letter-spacing:1px}
-header small{display:block;color:#e5ca87;margin-top:3px}
-main{max-width:850px;margin:auto;padding:16px}
-.hero{background:linear-gradient(125deg,#101e38,#174d87);color:white;border-radius:22px;padding:26px 22px;position:relative;overflow:hidden}
-.hero h1{font-size:clamp(27px,6vw,43px);margin:10px 0}
-.hero p{line-height:1.5;color:#e1eaf7;margin:8px 0 20px}
-.tag{font-size:11px;letter-spacing:1.5px;color:#ffdf88;font-weight:bold}
-button,.apply{border:0;border-radius:12px;background:#164c92;color:white;padding:14px 18px;font-weight:bold;font-size:16px;cursor:pointer}
-.apply{background:#f5cd72;color:#17243c;display:inline-block;text-decoration:none}
-section{background:white;border-radius:18px;padding:20px;margin-top:16px;box-shadow:0 3px 14px #1327440c}
-h2{font-size:21px;margin:0 0 14px}
-.services,.banks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.service{border:1px solid #dce5f0;background:#f5f8fd;color:#173c70;padding:16px 8px}
-.service span{display:block;font-size:24px;margin-bottom:7px}
-.bank{border:1px solid #e0e6ef;border-radius:12px;min-height:85px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;padding:10px;text-align:center;font-size:13px;font-weight:bold}
-.bank img{width:34px;height:34px;object-fit:contain}
-.bank .fallback{display:none;font-size:20px;color:#164c92}
-label{display:block;font-size:14px;font-weight:bold;margin:13px 0 6px}
-input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white;color:#17243c}
-.consent{display:flex;align-items:flex-start;gap:9px;font-weight:normal;line-height:1.4}
-.consent input{width:18px;height:18px;flex-shrink:0}
+:root{--black:#090909;--panel:#151515;--gold:#d6ad55;--gold2:#f2d58b;--muted:#c4bcae;--line:#3b3324}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:#0b0b0b;color:#f8f4ea}
+header{background:#080808;color:#fff;padding:15px 5%;display:flex;align-items:center;gap:13px;border-bottom:1px solid #6e5428;position:sticky;top:0;z-index:20}
+.logo{width:50px;height:50px;background:linear-gradient(135deg,#f7df9b,#a87822);color:#111;display:grid;place-items:center;border-radius:13px;font-size:22px;font-weight:900;box-shadow:0 0 18px #d6ad5540}
+.brand{font-size:23px;font-weight:900;letter-spacing:1.5px;color:#f2d58b}
+header small{display:block;color:#c7b58c;margin-top:3px}
+nav{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#eee1c2;text-decoration:none;font-size:13px;font-weight:bold}
+nav a:hover{color:#f2c96b}
+main{max-width:1120px;margin:auto;padding:22px 16px}
+.hero{background:linear-gradient(110deg,rgba(5,5,5,.97),rgba(19,16,10,.88)),url('um-business-hero.webp') center/cover;color:white;border:1px solid #80612c;border-radius:22px;padding:clamp(30px,6vw,64px) 28px;position:relative;overflow:hidden;min-height:310px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 15px 45px #0008}
+.hero h1{font-size:clamp(30px,6vw,54px);max-width:650px;margin:12px 0;color:#f6d88f;line-height:1.08}
+.hero p{line-height:1.7;color:#e5dfd2;margin:8px 0 24px;max-width:620px}
+.tag{font-size:12px;letter-spacing:2.5px;color:#e7bd62;font-weight:bold}
+button,.apply{border:1px solid #e5c16e;border-radius:10px;background:linear-gradient(135deg,#f0d48d,#b88731);color:#111;padding:14px 19px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 5px 16px #d6ad5520}
+.apply{display:inline-block;text-decoration:none;width:max-content}
+button:hover,.apply:hover{filter:brightness(1.08);transform:translateY(-1px)}
+section{background:linear-gradient(145deg,#191919,#111);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:18px;box-shadow:0 8px 28px #0005}
+h2{font-size:22px;margin:0 0 17px;color:#e8c575}
+.services,.banks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.service{border:1px solid #6b542d;background:linear-gradient(145deg,#242018,#141414);color:#f2d58b;padding:19px 10px;min-height:100px}
+.service span{display:block;font-size:27px;margin-bottom:9px}
+.bank{border:1px solid #51432b;border-radius:12px;min-height:90px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;padding:12px;text-align:center;font-size:13px;font-weight:bold;color:#f3e5c4;background:#101010}
+.bank img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:7px;padding:3px}
+.bank .fallback{display:none;font-size:20px;color:#e8c575}
+label{display:block;font-size:14px;font-weight:bold;margin:13px 0 6px;color:#e8d9b6}
+input,select{width:100%;padding:13px;border:1px solid #665638;border-radius:9px;font-size:16px;background:#0b0b0b;color:#fff}
+input:focus,select:focus{outline:2px solid #cda653;border-color:#e4c16d}
+input::placeholder{color:#918a7b}
+.consent{display:flex;align-items:flex-start;gap:9px;font-weight:normal;line-height:1.5;color:#d5cebf}
+.consent input{width:18px;height:18px;flex-shrink:0;accent-color:#d6ad55}
 .full{width:100%;margin-top:12px}
 button:disabled{opacity:.65;cursor:wait}
 #message{font-size:14px;line-height:1.5;margin-top:12px}
-.result{background:#eaf2ff;padding:14px;border-radius:12px;margin-top:14px}
-.result strong{font-size:27px;color:#164c92;display:block}
-footer{text-align:center;color:#64748b;font-size:12px;line-height:1.6;padding:24px 12px}
+.result{background:#211b10;border:1px solid #80612c;padding:16px;border-radius:12px;margin-top:14px;color:#e7d7b5}
+.result strong{font-size:29px;color:#f2d58b;display:block;margin:6px 0}
+#contact{max-width:1088px;margin:18px auto;padding:24px;background:#151515;border:1px solid #5b4829;border-radius:18px;color:#e8dfcd}
+#contact h2{color:#e8c575}
+#contact a{color:#f2d58b}
+footer{text-align:center;color:#b9ad95;font-size:12px;line-height:1.8;padding:26px 12px;border-top:1px solid #40321c;margin-top:20px;background:#080808}
+footer a{color:#e9c777}
 @media(min-width:600px){.services,.banks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){header{flex-wrap:wrap}nav{width:100%;margin:5px 0 0;justify-content:space-between;gap:9px}nav a{font-size:12px}.hero{min-height:280px;padding:28px 20px}.hero h1{font-size:34px}section{padding:18px 14px}}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">UM</div>
 <div><div class="brand">UM BUSINESS</div><small>Finance Advisor</small></div>
+<nav aria-label="Main navigation"><a href="#services">Services</a><a href="#application">Apply Now</a><a href="#emi">EMI Calculator</a><a href="#contact">Contact</a></nav>
 </header>
 <main>
 <div class="hero">
 <div class="tag">LOAN SERVICES</div>
-<h1>Find your loan</h1>
-<p>Apply for personal, home and used car loans. Our finance advisor will contact you regarding your requirements.</p>
+<h1>Your Trusted Finance Partner</h1>
+<p>Explore personal, home and used car loan options with professional guidance. Let us help you take the next step with confidence.</p>
 <a class="apply" href="#application">Apply Now</a>
 </div>
 
-<section>
-<h2>Loan Services</h2>
+<section id="services">
+<h2>Our Loan Services</h2>
 <div class="services">
 <button class="service" onclick="chooseLoan('Personal Loan')"><span>💳</span>Personal Loan</button>
 <button class="service" onclick="chooseLoan('Home Loan')"><span>🏠</span>Home Loan</button>
@@ -102,7 +116,7 @@ footer{text-align:center;color:#64748b;font-size:12px;line-height:1.6;padding:24
 </form>
 </section>
 
-<section>
+<section id="emi">
 <h2>EMI Calculator</h2>
 <label for="emiAmount">Loan Amount (₹)</label>
 <input id="emiAmount" type="number" min="1" value="500000">
