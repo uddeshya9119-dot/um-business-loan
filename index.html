@@ -224,6 +224,14 @@ function chooseLoan(type){
 document.getElementById("loanType").value=type;
 document.getElementById("application").scrollIntoView({behavior:"smooth"});
 }
+try{
+const savedLoan=sessionStorage.getItem("um_selected_loan");
+if(savedLoan==="Business Loan"){
+document.getElementById("loanType").value=savedLoan;
+sessionStorage.removeItem("um_selected_loan");
+}
+}catch(e){}
+
 function chooseLender(name){
 document.getElementById("preferredLender").value=name;
 document.getElementById("application").scrollIntoView({behavior:"smooth",block:"start"});
