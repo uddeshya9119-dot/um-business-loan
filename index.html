@@ -4,13 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Business, Personal, Home &amp; Used Car Loans in Delhi | UM BUSINESS</title>
-<meta name="description" content="UM BUSINESS Finance Adviser in Uttam Nagar East, New Delhi. Get guidance for Business Loan, Personal Loan, Home Loan and Used Car Loan inquiries. Contact support@umbusiness.in.">
+<title>Business Loan, Overdraft, Personal &amp; Used Car Loans in Delhi | UM BUSINESS</title>
+<meta name="description" content="UM BUSINESS Finance Adviser in Uttam Nagar East, New Delhi. Get guidance for Business Loan, Business Overdraft, Personal Loan, Home Loan and Used Car Loan inquiries. Contact support@umbusiness.in.">
 <link rel="canonical" href="https://umbusiness.in/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="UM BUSINESS Finance Adviser | Loan Services in Delhi">
-<meta property="og:description" content="Finance guidance for Business Loan, Personal Loan, Home Loan and Used Car Loan inquiries in Delhi.">
+<meta property="og:description" content="Finance guidance for Business Loan, Business Overdraft, Personal Loan, Home Loan and Used Car Loan inquiries in Delhi.">
 <meta property="og:url" content="https://umbusiness.in/">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -100,7 +100,7 @@ nav a{min-width:0;text-align:center;white-space:normal;line-height:1.25}
 <a class="loan-tile" href="#application" onclick="chooseLoan('Used Car Loan')"><span class="ico">🚘</span><span><strong>Used Car Loan</strong><small>Drive Your Dream Car</small></span></a>
 <a class="loan-tile" href="#application" onclick="chooseLoan('Personal Loan')"><span class="ico">👤₹</span><span><strong>Personal Loan</strong><small>For Your Life Goals</small></span></a>
 <a class="loan-tile" href="#application" onclick="chooseLoan('Home Loan')"><span class="ico">⌂</span><span><strong>Home Loan</strong><small>Build Your Dream Home</small></span></a>
-<a class="loan-tile" href="#application" onclick="chooseLoan('Business Loan')"><span class="ico">🏢</span><span><strong>Business Loan</strong><small>Support Your Business Growth</small></span></a></div>
+<a class="loan-tile" href="#application" onclick="chooseLoan('Business Loan')"><span class="ico">🏢</span><span><strong>Business Loan</strong><small>Support Your Business Growth</small></span></a><a class="loan-tile" href="#application" onclick="chooseLoan('Business Overdraft')"><span class="ico">💼</span><span><strong>Business Overdraft</strong><small>Flexible Working Capital</small></span></a></div>
 <div class="promo-grid"><div class="partner-box"><h2>Our Trusted Bank &amp; NBFC Partners</h2><div class="partner-logos"><span>✚ HDFC BANK</span><span>ICICI Bank</span><span>▲ AXIS BANK</span><span>Kotak</span><span>Ⓑ BAJAJ FINSERV</span><span>TATA CAPITAL</span></div></div><a class="emi-box" href="#emi"><span class="ico">▦</span><span><h2>EMI Calculator</h2><b>Calculate Your EMI Instantly　➜</b></span></a></div>
 <section id="services">
 <h2>Our Loan Services</h2>
@@ -108,7 +108,7 @@ nav a{min-width:0;text-align:center;white-space:normal;line-height:1.25}
 <button class="service" onclick="chooseLoan('Personal Loan')"><span>💳</span>Personal Loan</button>
 <button class="service" onclick="chooseLoan('Home Loan')"><span>🏠</span>Home Loan</button>
 <button class="service" onclick="chooseLoan('Used Car Loan')"><span>🚗</span>Used Car Loan</button>
-<button class="service" onclick="chooseLoan('Business Loan')"><span>🏢</span>Business Loan</button>
+<button class="service" onclick="chooseLoan('Business Loan')"><span>🏢</span>Business Loan</button><button class="service" onclick="chooseLoan('Business Overdraft')"><span>💼</span>Business Overdraft</button>
 </div>
 </section>
 
@@ -135,7 +135,7 @@ nav a{min-width:0;text-align:center;white-space:normal;line-height:1.25}
 <option>Personal Loan</option>
 <option>Home Loan</option>
 <option>Used Car Loan</option>
-<option>Business Loan</option>
+<option>Business Loan</option><option>Business Overdraft</option>
 </select>
 <label for="preferredLender">Preferred Bank / NBFC</label>
 <select id="preferredLender"><option value="">Any suitable lender</option></select>
@@ -167,7 +167,7 @@ Monthly EMI
 </div>
 </section>
 </main>
-<section class="content" id="about"><h2 class="section-title">About UM BUSINESS</h2><p>UM BUSINESS provides finance guidance for Business Loan, Personal Loan, Home Loan and Used Car Loan inquiries. We help customers understand available options and connect with lending partners, subject to lender eligibility and approval.</p></section><section id="contact">
+<section class="content" id="about"><h2 class="section-title">About UM BUSINESS</h2><p>UM BUSINESS provides finance guidance for Business Loan, Business Overdraft, Personal Loan, Home Loan and Used Car Loan inquiries. We help customers understand available options and connect with lending partners, subject to lender eligibility and approval.</p></section><section id="contact">
 <h2>Contact UM BUSINESS</h2>
 <p><strong>Office Address:</strong><br>Uttam Nagar East, New Delhi – 110059</p>
 <p><strong>Email:</strong> <a href="mailto:support@umbusiness.in">support@umbusiness.in</a></p>
@@ -226,7 +226,7 @@ document.getElementById("application").scrollIntoView({behavior:"smooth"});
 }
 try{
 const savedLoan=sessionStorage.getItem("um_selected_loan");
-if(savedLoan==="Business Loan"){
+if(["Business Loan","Business Overdraft","Personal Loan","Used Car Loan"].includes(savedLoan)){
 document.getElementById("loanType").value=savedLoan;
 sessionStorage.removeItem("um_selected_loan");
 }
