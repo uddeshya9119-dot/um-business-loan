@@ -173,6 +173,23 @@ nav a{min-width:0;text-align:center;white-space:normal;line-height:1.25}
 </form>
 </section>
 
+
+<section id="cibil">
+<h2>FREE CIBIL SCORE CHECK – UM BUSINESS</h2>
+<p style="color:#d5cebf;line-height:1.6">Apna CIBIL Score aur credit report official TransUnion CIBIL website par check karein. Pehle apna naam aur mobile number submit karein; aapki request existing UM BUSINESS admin dashboard mein dikhegi.</p>
+<form id="cibilForm">
+<label for="cibilName">Full Name</label>
+<input id="cibilName" required minlength="2" maxlength="100" placeholder="Enter your full name">
+<label for="cibilPhone">Mobile Number</label>
+<input id="cibilPhone" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required placeholder="10-digit mobile number">
+<label class="consent"><input id="cibilConsent" type="checkbox" required><span>I agree that UM BUSINESS may store my name and mobile number to manage this CIBIL check request and contact me about it. I understand my CIBIL score is not shared with UM BUSINESS through this form.</span></label>
+<button id="cibilSubmit" class="full" type="submit">Continue to Official CIBIL Website</button>
+<div id="cibilMessage" role="status" aria-live="polite"></div>
+<p style="font-size:12px;color:#b9ad95;line-height:1.6">CIBIL provides one free score and report per calendar year, subject to its eligibility and verification process. UM BUSINESS does not fetch, view or guarantee your score. Never share your OTP, password or PAN details with UM BUSINESS.</p>
+</form>
+<div id="cibilLink" class="result" hidden>Request saved. Now continue securely on the official CIBIL website:<br><a href="https://www.cibil.com/freecibilscore" target="_blank" rel="noopener noreferrer" style="color:#f2d58b;font-weight:bold">Open Free CIBIL Score &amp; Report ↗</a></div>
+</section>
+
 <section id="emi">
 <h2>EMI Calculator</h2>
 <label for="emiAmount">Loan Amount (₹)</label>
@@ -313,6 +330,46 @@ btn.disabled=false;
 btn.textContent="Submit Application";
 }
 });
+
+const cibilForm=document.getElementById("cibilForm");
+cibilForm.addEventListener("submit",async e=>{
+e.preventDefault();
+if(!cibilForm.reportValidity())return;
+const cibilBtn=document.getElementById("cibilSubmit");
+const cibilMessage=document.getElementById("cibilMessage");
+cibilBtn.disabled=true;
+cibilBtn.textContent="Saving request...";
+cibilMessage.textContent="";
+try{
+await authReady;
+if(!auth.currentUser)await auth.signInAnonymously();
+const user=auth.currentUser;
+if(!user)throw new Error("Authentication failed");
+await db.collection("loan_applications").add({
+uid:user.uid,
+name:document.getElementById("cibilName").value.trim(),
+phone:document.getElementById("cibilPhone").value.trim(),
+loanType:"CIBIL Score Check",
+amount:null,
+city:"",
+consent:document.getElementById("cibilConsent").checked,
+details:"Customer requested a CIBIL score check and was directed to the official TransUnion CIBIL website. Score is not collected by UM BUSINESS.",
+status:"New",
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+cibilMessage.style.color="#8fe0a8";
+cibilMessage.textContent="Your request has been saved in UM BUSINESS. Use the official CIBIL link below to check your score.";
+document.getElementById("cibilLink").hidden=false;
+cibilForm.reset();
+}catch(err){
+cibilMessage.style.color="#ff9a9a";
+cibilMessage.textContent="Request save nahi hui: "+err.message;
+}finally{
+cibilBtn.disabled=false;
+cibilBtn.textContent="Continue to Official CIBIL Website";
+}
+});
+
 function calculateEMI(){
 const p=Number(document.getElementById("emiAmount").value);
 const r=Number(document.getElementById("rate").value)/1200;
